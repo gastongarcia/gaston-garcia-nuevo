@@ -23,7 +23,6 @@ export interface ExperienceItem {
 }
 
 export interface Pillar {
-  index: string;
   title: string;
   body: string;
 }
@@ -46,29 +45,17 @@ export interface SiteContent {
     skipToContent: string;
   };
   hero: {
-    eyebrow: string;
-    headlineBefore: string;
-    headlineEmphasis: string;
-    headlineAfter: string;
+    headline: string;
     lead: string;
-    primaryCta: string;
-    secondaryCta: string;
-    portraitAlt: string;
-    portraitCaption: string;
   };
   pillars: Pillar[];
   commercial: {
-    index: string;
     title: string;
     intro: string;
-    internalTitle: string;
-    internalLabel: string;
-    internalBody: string;
     visitLabel: string;
     projects: Project[];
   };
   nonprofit: {
-    index: string;
     title: string;
     intro: string;
     proBonoTitle: string;
@@ -78,18 +65,16 @@ export interface SiteContent {
     projects: Project[];
   };
   about: {
-    index: string;
     title: string;
     lead: string;
+    portraitAlt: string;
     paragraphs: string[];
     capabilitiesTitle: string;
     capabilities: string[];
   };
   experience: {
-    index: string;
     title: string;
     items: ExperienceItem[];
-    educationLabel: string;
     education: {
       period: string;
       degree: string;
@@ -97,13 +82,11 @@ export interface SiteContent {
     };
   };
   contact: {
-    index: string;
     title: string;
     lead: string;
     email: string;
     copyLabel: string;
     copiedLabel: string;
-    openMailLabel: string;
     linkedinLabel: string;
     githubLabel: string;
     availabilityNote: string;
@@ -134,42 +117,27 @@ export const content: Record<Locale, SiteContent> = {
       skipToContent: 'Skip to content',
     },
     hero: {
-      eyebrow: 'Costa Rica · Web Platforms, Applied AI & Digital Strategy',
-      headlineBefore: 'Building practical web platforms and ',
-      headlineEmphasis: 'AI tools',
-      headlineAfter: ' for real teams.',
+      headline: 'Building practical web platforms and AI tools for real teams.',
       lead: 'For more than 24 years I have worked at the intersection of business, marketing, and technology. Since 2020, I serve as the sole regional digital technology consultant for Legrand across Central America, the Caribbean, and Ecuador — replacing slow spreadsheet and email workflows with fast internal web apps, regional platforms, and down-to-earth AI solutions.',
-      primaryCta: 'Explore selected work',
-      secondaryCta: 'Get in touch',
-      portraitAlt: 'Portrait of Gastón García',
-      portraitCaption: 'San José, Costa Rica',
     },
     pillars: [
       {
-        index: '01',
         title: 'Production Web & Internal Apps',
         body: 'Designing, building, and operating regional corporate platforms, promotional microsites, and custom internal web applications that simplify everyday work.',
       },
       {
-        index: '02',
         title: 'Applied AI for Commercial Teams',
         body: 'Bringing AI tools into real multinational marketing and business workflows — focused on practical productivity and measurable utility rather than hype demos.',
       },
       {
-        index: '03',
         title: 'Business, UX & Technical Bridge',
         body: 'Translating business requirements directly with leadership: building hands-on when it makes sense, and assembling and coordinating specialist developers when needed.',
       },
     ],
     commercial: {
-      index: '01 — Commercial Practice',
       title: 'Commercial & Consulting Work',
       intro:
-        'Selected web platforms, regional campaigns, and brand sites built as a digital consultant and web developer.',
-      internalLabel: 'Confidential · Internal Enterprise Work',
-      internalTitle: 'Internal Web Apps & AI Workflow Modernization',
-      internalBody:
-        'Beyond public-facing websites, much of my ongoing work with Legrand happens behind the scenes: replacing manual processes that relied on spreadsheets and email threads with fast internal web applications, AI-powered productivity tools, and organized newsletter and communication workflows tailored to regional teams.',
+        'Selected public web platforms, regional campaigns, and brand sites. Behind the scenes, much of my ongoing work with Legrand also focuses on internal web applications, AI-assisted workflows, and newsletter operations that replace manual spreadsheets and email threads for regional teams.',
       visitLabel: 'Visit live site',
       projects: [
         {
@@ -179,15 +147,15 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'legrand.cr',
           image: '/images/projects/legrand-cr.jpg',
           imageAlt: 'Screenshot of the Legrand regional corporate website',
-          category: 'Regional Corporate Platform · Ongoing Operations',
+          category: 'Regional Corporate Platform',
           client: 'Legrand',
           featured: true,
           summary:
             'Regional corporate website serving Central America, Ecuador, and the Caribbean. I own its ongoing development, performance, SEO, interactive product tools, AI assistant integration, and technical consulting for the regional marketing team.',
           highlights: [
-            'Regional hub for Central America, Ecuador & Caribbean',
-            'Interactive product tools, technical catalogs & SEO',
-            'AI assistant & ongoing platform reliability',
+            'Central America, Ecuador & Caribbean',
+            'Interactive product tools & SEO',
+            'AI assistant & ongoing operations',
           ],
         },
         {
@@ -210,7 +178,7 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'livingnow.legrand.cr',
           image: '/images/projects/livingnow-legrand.jpg',
           imageAlt: 'Screenshot of the Living Now product showcase website',
-          category: 'Product Showcase Microsite',
+          category: 'Product Showcase',
           client: 'Legrand',
           summary:
             'Dedicated product showcase site presenting the Living Now smart electrical line, design finishes, and technical catalogs for the regional market.',
@@ -225,7 +193,7 @@ export const content: Record<Locale, SiteContent> = {
           category: 'Web Design & Development',
           client: 'ADENTRO',
           summary:
-            'Editorial web presence for a team of clinical psychologists in Costa Rica designing tailored workplace wellbeing workshops, leadership programs, and burnout prevention for organizations.',
+            'Web presence for a team of clinical psychologists in Costa Rica designing tailored workplace wellbeing workshops, leadership programs, and burnout prevention for organizations.',
         },
         {
           id: 'artes-oficios',
@@ -237,19 +205,18 @@ export const content: Record<Locale, SiteContent> = {
           category: 'Brand & Showroom Website',
           client: 'Artes & Oficios',
           summary:
-            'Clean architectural showcase website for a boutique custom luxury furniture and kitchen design studio in Costa Rica.',
+            'Architectural showcase website for a boutique custom luxury furniture and kitchen design studio in Costa Rica.',
         },
       ],
     },
     nonprofit: {
-      index: '02 — Community & Pro-Bono',
       title: 'Non-Profit & Educational Work',
       intro:
         'Alongside commercial consulting, I dedicate time to non-profits, social innovators, and community-facing educational projects.',
       proBonoTitle: 'Working with a non-profit?',
       proBonoBody:
         'If your non-profit organization needs a website, digital guidance, or practical help getting an idea online, I am usually happy to help for free.',
-      proBonoCta: 'Reach out about a non-profit project',
+      proBonoCta: 'Get in touch about a non-profit project',
       visitLabel: 'Visit live site',
       projects: [
         {
@@ -259,7 +226,7 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'ia-biblia.vercel.app',
           image: '/images/projects/ia-biblia.jpg',
           imageAlt: 'Screenshot of the Fe + Datos interactive AI and Bible study web guide',
-          category: 'AI Literacy · Open Interactive Guide',
+          category: 'AI Literacy · Open Resource',
           client: 'Viña Costa Rica',
           summary:
             'Interactive 14-chapter web guide created for Viña Costa Rica — and openly available for anyone to use and share — teaching churchgoers how to use AI sensibly and responsibly to read and study the Bible better.',
@@ -283,10 +250,10 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'vanevalenzuela.com',
           image: '/images/projects/vane-valenzuela.jpg',
           imageAlt: 'Screenshot of Vanessa Valenzuela personal and nonprofit leadership website',
-          category: 'Editorial Personal Site',
+          category: 'Personal & Speaking Site',
           client: 'Transforma International Foundation',
           summary:
-            'Editorial portfolio and speaking presence for Vanessa Valenzuela, social innovator, educator, and Founder & Executive Director of Transforma International Foundation.',
+            'Portfolio and speaking presence for Vanessa Valenzuela, social innovator, educator, and Founder & Executive Director of Transforma International Foundation.',
         },
         {
           id: 'suena-en-colores',
@@ -303,9 +270,9 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     about: {
-      index: '03 — Perspective & Craft',
-      title: 'Business clarity meets hands-on engineering.',
+      title: 'About',
       lead: 'AI allows me to analyze, build, and deliver solutions faster — but my focus remains the same: understanding business needs and delivering practical solutions.',
+      portraitAlt: 'Portrait of Gastón García',
       paragraphs: [
         'Over more than 24 years, I have built a career understanding how business, marketing, and technology work together. My background spans Fine Arts, UX and interface design, web development, SEO, digital marketing, infrastructure, automation, and technology strategy.',
         'I work directly with marketing managers and business leaders, translating complex requirements into clear, down-to-earth digital products. When specialized expertise is needed, I build the right team and coordinate the work; when it makes sense to build it myself, I do.',
@@ -325,7 +292,6 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     experience: {
-      index: '04 — Track Record',
       title: 'Experience & Education',
       items: [
         {
@@ -369,7 +335,6 @@ export const content: Record<Locale, SiteContent> = {
             'Designed and coded websites, promotional landing pages, HTML emails, and interactive campaigns while managing a small web team.',
         },
       ],
-      educationLabel: 'Education',
       education: {
         period: '1994 — 2001',
         degree: 'Bachelor of Arts, Fine / Studio Arts',
@@ -377,16 +342,14 @@ export const content: Record<Locale, SiteContent> = {
       },
     },
     contact: {
-      index: '05 — Contact',
       title: 'Let’s talk about what you’re building.',
       lead: 'Whether you represent an AI developer program, need a practical digital consultant for your team, or run a non-profit looking for pro-bono web support — send me a note.',
       email: 'gaston@gaston-garcia.com',
       copyLabel: 'Copy email',
       copiedLabel: 'Copied',
-      openMailLabel: 'Send email',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      availabilityNote: 'Based in San José, Costa Rica · Working remotely across the Americas.',
+      availabilityNote: 'San José, Costa Rica · Working remotely across the Americas.',
     },
     footer: {
       location: 'San José, Costa Rica',
@@ -413,42 +376,27 @@ export const content: Record<Locale, SiteContent> = {
       skipToContent: 'Ir al contenido',
     },
     hero: {
-      eyebrow: 'Costa Rica · Plataformas Web, IA Aplicada y Estrategia Digital',
-      headlineBefore: 'Construyendo plataformas web y ',
-      headlineEmphasis: 'herramientas de IA',
-      headlineAfter: ' prácticas para equipos reales.',
+      headline: 'Construyendo plataformas web y herramientas de IA prácticas para equipos reales.',
       lead: 'Durante más de 24 años he trabajado en la intersección entre negocio, mercadeo y tecnología. Desde 2020 soy el consultor de tecnología digital para Legrand en Centroamérica, Caribe y Ecuador — reemplazando flujos lentos de hojas de cálculo y correos por aplicaciones web internas rápidas, plataformas regionales y soluciones de IA aterrizadas.',
-      primaryCta: 'Ver proyectos seleccionados',
-      secondaryCta: 'Conversemos',
-      portraitAlt: 'Retrato de Gastón García',
-      portraitCaption: 'San José, Costa Rica',
     },
     pillars: [
       {
-        index: '01',
         title: 'Web en Producción y Apps Internas',
         body: 'Diseño, desarrollo y operación de plataformas corporativas regionales, micrositios promocionales y aplicaciones web internas a la medida que facilitan el trabajo diario.',
       },
       {
-        index: '02',
         title: 'IA Aplicada para Equipos Comerciales',
         body: 'Integración de herramientas de IA en flujos reales de mercadeo y operación en empresas multinacionales — enfocada en productividad real y no en demos de moda.',
       },
       {
-        index: '03',
         title: 'Puente entre Negocio, UX y Tecnología',
         body: 'Traducción directa de objetivos de negocio con gerencias: construyendo personalmente cuando conviene y coordinando desarrolladores especialistas cuando el proyecto lo requiere.',
       },
     ],
     commercial: {
-      index: '01 — Práctica Comercial',
       title: 'Trabajo Comercial y Consultoría',
       intro:
-        'Selección de plataformas web, campañas regionales y sitios de marca desarrollados como consultor digital y desarrollador web.',
-      internalLabel: 'Confidencial · Trabajo Interno Corporativo',
-      internalTitle: 'Aplicaciones Web Internas y Modernización con IA',
-      internalBody:
-        'Más allá de los sitios públicos, gran parte de mi trabajo continuo con Legrand ocurre a lo interno: transformar procesos manuales que dependían de hojas de Excel y cadenas de correo en aplicaciones web internas rápidas, herramientas de productividad con IA y flujos organizados de boletines y comunicaciones para equipos regionales.',
+        'Selección de plataformas web públicas, campañas regionales y sitios de marca. Tras bastidores, gran parte de mi trabajo continuo con Legrand también se enfoca en aplicaciones web internas, flujos con IA y boletines que reemplazan hojas de Excel y cadenas de correo para equipos regionales.',
       visitLabel: 'Visitar sitio',
       projects: [
         {
@@ -458,15 +406,15 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'legrand.cr',
           image: '/images/projects/legrand-cr.jpg',
           imageAlt: 'Captura del sitio web corporativo regional de Legrand',
-          category: 'Plataforma Corporativa Regional · Operación Continua',
+          category: 'Plataforma Corporativa Regional',
           client: 'Legrand',
           featured: true,
           summary:
             'Sitio web corporativo regional para Centroamérica, Ecuador y el Caribe. Tengo a cargo su desarrollo continuo, rendimiento, SEO, herramientas interactivas de producto, integración de asistente de IA y consultoría técnica para el equipo regional de mercadeo.',
           highlights: [
-            'Hub regional para Centroamérica, Ecuador y Caribe',
-            'Herramientas interactivas, catálogos técnicos y SEO',
-            'Asistente de IA y operación técnica continua',
+            'Centroamérica, Ecuador y Caribe',
+            'Herramientas interactivas y SEO',
+            'Asistente de IA y operación continua',
           ],
         },
         {
@@ -489,7 +437,7 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'livingnow.legrand.cr',
           image: '/images/projects/livingnow-legrand.jpg',
           imageAlt: 'Captura del sitio de exhibición de la línea Living Now',
-          category: 'Micrositio de Producto',
+          category: 'Exhibición de Producto',
           client: 'Legrand',
           summary:
             'Sitio dedicado a presentar la línea inteligente Living Now, sus acabados de diseño y catálogos técnicos para el mercado regional.',
@@ -504,7 +452,7 @@ export const content: Record<Locale, SiteContent> = {
           category: 'Diseño y Desarrollo Web',
           client: 'ADENTRO',
           summary:
-            'Presencia web editorial para un equipo de psicólogas en Costa Rica que diseña talleres de bienestar laboral, programas para líderes y prevención del burnout a la medida de organizaciones.',
+            'Presencia web para un equipo de psicólogas en Costa Rica que diseña talleres de bienestar laboral, programas para líderes y prevención del burnout a la medida de organizaciones.',
         },
         {
           id: 'artes-oficios',
@@ -521,7 +469,6 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     nonprofit: {
-      index: '02 — Comunidad y Pro-Bono',
       title: 'Trabajo Sin Fines de Lucro y Educativo',
       intro:
         'En paralelo a mi trabajo comercial, dedico tiempo a organizaciones sin fines de lucro, innovadores sociales y proyectos educativos abiertos.',
@@ -562,10 +509,10 @@ export const content: Record<Locale, SiteContent> = {
           domain: 'vanevalenzuela.com',
           image: '/images/projects/vane-valenzuela.jpg',
           imageAlt: 'Captura del sitio web de Vanessa Valenzuela',
-          category: 'Sitio Editorial Personal',
+          category: 'Sitio Personal y Conferencias',
           client: 'Transforma International Foundation',
           summary:
-            'Portafolio editorial y presencia de conferencias para Vanessa Valenzuela, innovadora social, educadora y fundadora y directora ejecutiva de Transforma International Foundation.',
+            'Portafolio y presencia de conferencias para Vanessa Valenzuela, innovadora social, educadora y fundadora y directora ejecutiva de Transforma International Foundation.',
         },
         {
           id: 'suena-en-colores',
@@ -582,9 +529,9 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     about: {
-      index: '03 — Enfoque y Oficio',
-      title: 'Claridad de negocio unida a ejecución técnica.',
+      title: 'Perfil',
       lead: 'La IA me permite analizar, construir y entregar soluciones más rápido, pero mi enfoque sigue siendo el mismo: entender las necesidades del negocio y entregar soluciones prácticas.',
+      portraitAlt: 'Retrato de Gastón García',
       paragraphs: [
         'A lo largo de más de 24 años he construido una carrera entendiendo cómo trabajan juntos el negocio, el mercadeo y la tecnología. Mi formación y experiencia abarcan Artes Plásticas, UX y diseño de interfaces, desarrollo web, SEO, mercadeo digital, infraestructura, automatización y estrategia tecnológica.',
         'Trabajo directamente con gerencias de mercadeo y líderes de negocio, traduciendo requerimientos complejos en productos digitales claros y útiles. Cuando un proyecto requiere especialización adicional, armo y coordino el equipo adecuado; cuando tiene sentido construirlo yo mismo, lo hago.',
@@ -604,7 +551,6 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     experience: {
-      index: '04 — Trayectoria',
       title: 'Experiencia y Formación',
       items: [
         {
@@ -648,7 +594,6 @@ export const content: Record<Locale, SiteContent> = {
             'Diseño y programación de sitios web, páginas promocionales, correos HTML y campañas interactivas, liderando un equipo pequeño.',
         },
       ],
-      educationLabel: 'Formación',
       education: {
         period: '1994 — 2001',
         degree: 'Bachillerato en Artes Plásticas',
@@ -656,16 +601,14 @@ export const content: Record<Locale, SiteContent> = {
       },
     },
     contact: {
-      index: '05 — Contacto',
       title: 'Hablemos de lo que estás construyendo.',
       lead: 'Ya sea que representes un programa para desarrolladores de IA, busques un consultor digital práctico para tu equipo o lideres una organización sin fines de lucro que necesite apoyo web gratuito — escríbeme.',
       email: 'gaston@gaston-garcia.com',
       copyLabel: 'Copiar correo',
       copiedLabel: 'Copiado',
-      openMailLabel: 'Enviar correo',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      availabilityNote: 'Desde San José, Costa Rica · Trabajando de forma remota en toda la región.',
+      availabilityNote: 'San José, Costa Rica · Trabajando de forma remota en toda la región.',
     },
     footer: {
       location: 'San José, Costa Rica',

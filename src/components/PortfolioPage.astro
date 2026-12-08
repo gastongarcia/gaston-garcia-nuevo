@@ -13,9 +13,7 @@ const currentYear = new Date().getFullYear();
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-mark" href={t.lang === 'en' ? '/' : '/es/'}>
-      Gastón García<span>.</span>
-    </a>
+    <a class="brand-mark" href={t.lang === 'en' ? '/' : '/es/'}>Gastón García</a>
 
     <div class="nav-group">
       <nav id="primary-nav" class="site-nav" aria-label="Primary">
@@ -54,51 +52,20 @@ const currentYear = new Date().getFullYear();
 <main id="main-content">
   <!-- Hero -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="portrait-column reveal">
-        <div class="portrait-frame">
-          <img
-            src="/images/gaston-garcia.png"
-            alt={t.hero.portraitAlt}
-            width="600"
-            height="660"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-        <div class="portrait-caption">
-          <span>{t.hero.portraitCaption}</span>
-          <span>9.93° N, 84.09° W</span>
-        </div>
-      </div>
-
-      <div class="hero-copy reveal">
-        <p class="eyebrow">{t.hero.eyebrow}</p>
-        <h1 class="hero-title">
-          {t.hero.headlineBefore}<em>{t.hero.headlineEmphasis}</em>{t.hero.headlineAfter}
-        </h1>
+    <div class="container">
+      <div class="hero-inner reveal">
+        <h1 class="hero-title">{t.hero.headline}</h1>
         <p class="hero-lead">{t.hero.lead}</p>
-        <div class="hero-actions">
-          <a id="hero-work-cta" class="btn-primary" href="#commercial">
-            <span>{t.hero.primaryCta}</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a id="hero-contact-cta" class="btn-link" href="#contact">
-            <span>{t.contact.email}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Three Editorial Pillars -->
+  <!-- Three Core Pillars -->
   <section class="pillars-section" aria-label="Core Focus">
     <div class="container pillars-grid">
       {
         t.pillars.map((pillar) => (
           <div class="pillar-item reveal">
-            <span class="pillar-index">{pillar.index}</span>
             <h2>{pillar.title}</h2>
             <p>{pillar.body}</p>
           </div>
@@ -111,10 +78,7 @@ const currentYear = new Date().getFullYear();
   <section id="commercial" class="section">
     <div class="container">
       <div class="section-header reveal">
-        <div>
-          <span class="section-index">{t.commercial.index}</span>
-          <h2 class="section-title">{t.commercial.title}</h2>
-        </div>
+        <h2 class="section-title">{t.commercial.title}</h2>
         <p class="section-intro">{t.commercial.intro}</p>
       </div>
 
@@ -139,9 +103,7 @@ const currentYear = new Date().getFullYear();
 
             <div class="project-body">
               <div class="project-meta">
-                <span>{featuredCommercial.client}</span>
-                <span class="meta-sep">/</span>
-                <span>{featuredCommercial.category}</span>
+                {featuredCommercial.client} · {featuredCommercial.category}
               </div>
               <h3 class="project-title">
                 <a href={featuredCommercial.url} target="_blank" rel="noopener noreferrer">
@@ -190,9 +152,7 @@ const currentYear = new Date().getFullYear();
                 />
               </a>
               <div class="project-meta">
-                <span>{project.client}</span>
-                <span class="meta-sep">/</span>
-                <span>{project.category}</span>
+                {project.client} · {project.category}
               </div>
               <h3 class="project-title">
                 <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -222,26 +182,14 @@ const currentYear = new Date().getFullYear();
           ))
         }
       </div>
-
-      <!-- Confidential Internal Apps & AI Callout -->
-      <aside class="editorial-callout reveal" aria-labelledby="internal-work-heading">
-        <div>
-          <span class="callout-label">{t.commercial.internalLabel}</span>
-          <h3 id="internal-work-heading">{t.commercial.internalTitle}</h3>
-        </div>
-        <p>{t.commercial.internalBody}</p>
-      </aside>
     </div>
   </section>
 
   <!-- Non-Profit & Pro-Bono Work -->
-  <section id="non-profit" class="section section-tinted section-nonprofit">
+  <section id="non-profit" class="section section-tinted">
     <div class="container">
       <div class="section-header reveal">
-        <div>
-          <span class="section-index">{t.nonprofit.index}</span>
-          <h2 class="section-title">{t.nonprofit.title}</h2>
-        </div>
+        <h2 class="section-title">{t.nonprofit.title}</h2>
         <p class="section-intro">{t.nonprofit.intro}</p>
       </div>
 
@@ -265,9 +213,7 @@ const currentYear = new Date().getFullYear();
                 />
               </a>
               <div class="project-meta">
-                <span>{project.client}</span>
-                <span class="meta-sep">/</span>
-                <span>{project.category}</span>
+                {project.client} · {project.category}
               </div>
               <h3 class="project-title">
                 <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -291,20 +237,16 @@ const currentYear = new Date().getFullYear();
         }
       </div>
 
-      <!-- Pro-Bono Invitation -->
-      <aside class="editorial-callout callout-nonprofit reveal" aria-labelledby="probono-heading">
-        <div>
-          <span class="callout-label">Pro-Bono</span>
-          <h3 id="probono-heading">{t.nonprofit.proBonoTitle}</h3>
-        </div>
+      <div class="probono-note reveal">
+        <h3>{t.nonprofit.proBonoTitle}</h3>
         <div>
           <p>{t.nonprofit.proBonoBody}</p>
-          <a class="callout-cta" href="#contact">
+          <a class="probono-cta" href="#contact">
             <span>{t.nonprofit.proBonoCta}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -312,15 +254,24 @@ const currentYear = new Date().getFullYear();
   <section id="about" class="section">
     <div class="container">
       <div class="section-header reveal">
-        <div>
-          <span class="section-index">{t.about.index}</span>
-          <h2 class="section-title">{t.about.title}</h2>
-        </div>
+        <h2 class="section-title">{t.about.title}</h2>
       </div>
 
       <div class="about-grid">
         <div class="about-body reveal">
-          <p class="about-lead">{t.about.lead}</p>
+          <div class="about-intro-row">
+            <div class="about-portrait">
+              <img
+                src="/images/gaston-garcia.png"
+                alt={t.about.portraitAlt}
+                width="224"
+                height="224"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="about-lead">{t.about.lead}</p>
+          </div>
           {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
 
@@ -338,10 +289,7 @@ const currentYear = new Date().getFullYear();
   <section id="experience" class="section section-tinted">
     <div class="container">
       <div class="section-header reveal">
-        <div>
-          <span class="section-index">{t.experience.index}</span>
-          <h2 class="section-title">{t.experience.title}</h2>
-        </div>
+        <h2 class="section-title">{t.experience.title}</h2>
       </div>
 
       <div class="timeline-list">
@@ -360,16 +308,12 @@ const currentYear = new Date().getFullYear();
             </div>
           ))
         }
-      </div>
-
-      <div class="education-block reveal">
-        <div class="education-label">{t.experience.educationLabel}</div>
-        <div>
-          <h3 class="timeline-role">{t.experience.education.degree}</h3>
-          <p class="timeline-org">
-            {t.experience.education.school}
-            <span class="timeline-location"> · {t.experience.education.period}</span>
-          </p>
+        <div class="timeline-row reveal">
+          <div class="timeline-period">{t.experience.education.period}</div>
+          <div>
+            <h3 class="timeline-role">{t.experience.education.degree}</h3>
+            <p class="timeline-org">{t.experience.education.school}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -379,7 +323,6 @@ const currentYear = new Date().getFullYear();
   <section id="contact" class="contact-section">
     <div class="container">
       <div class="reveal">
-        <span class="section-index">{t.contact.index}</span>
         <h2 class="contact-title">{t.contact.title}</h2>
         <p class="contact-lead">{t.contact.lead}</p>
 
