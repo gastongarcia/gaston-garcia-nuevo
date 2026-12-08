@@ -1,0 +1,440 @@
+---
+import type { SiteContent } from '../data/content';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const featuredCommercial = t.commercial.projects.find((p) => p.featured);
+const otherCommercial = t.commercial.projects.filter((p) => !p.featured);
+const currentYear = new Date().getFullYear();
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-mark" href={t.lang === 'en' ? '/' : '/es/'}>
+      Gastón García<span>.</span>
+    </a>
+
+    <div class="nav-group">
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <a href="#commercial">{t.nav.commercial}</a>
+        <a href="#non-profit">{t.nav.nonprofit}</a>
+        <a href="#about">{t.nav.about}</a>
+        <a href="#experience">{t.nav.experience}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+
+      <a
+        id="lang-switcher"
+        class="lang-switch"
+        href={t.otherLangPath}
+        hreflang={t.otherLang}
+        aria-label={t.lang === 'en' ? 'Cambiar a Español' : 'Switch to English'}
+      >
+        <span class="lang-active">{t.lang.toUpperCase()}</span>
+        <span>/</span>
+        <strong>{t.otherLangLabel}</strong>
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="portrait-column reveal">
+        <div class="portrait-frame">
+          <img
+            src="/images/gaston-garcia.png"
+            alt={t.hero.portraitAlt}
+            width="600"
+            height="660"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="portrait-caption">
+          <span>{t.hero.portraitCaption}</span>
+          <span>9.93° N, 84.09° W</span>
+        </div>
+      </div>
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="hero-title">
+          {t.hero.headlineBefore}<em>{t.hero.headlineEmphasis}</em>{t.hero.headlineAfter}
+        </h1>
+        <p class="hero-lead">{t.hero.lead}</p>
+        <div class="hero-actions">
+          <a id="hero-work-cta" class="btn-primary" href="#commercial">
+            <span>{t.hero.primaryCta}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a id="hero-contact-cta" class="btn-link" href="#contact">
+            <span>{t.contact.email}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Editorial Pillars -->
+  <section class="pillars-section" aria-label="Core Focus">
+    <div class="container pillars-grid">
+      {
+        t.pillars.map((pillar) => (
+          <div class="pillar-item reveal">
+            <span class="pillar-index">{pillar.index}</span>
+            <h2>{pillar.title}</h2>
+            <p>{pillar.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Commercial Work -->
+  <section id="commercial" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-index">{t.commercial.index}</span>
+          <h2 class="section-title">{t.commercial.title}</h2>
+        </div>
+        <p class="section-intro">{t.commercial.intro}</p>
+      </div>
+
+      {
+        featuredCommercial && (
+          <article class="featured-project reveal">
+            <a
+              class="project-media-link"
+              href={featuredCommercial.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${featuredCommercial.title} — ${t.commercial.visitLabel}`}
+            >
+              <img
+                src={featuredCommercial.image}
+                alt={featuredCommercial.imageAlt}
+                width="1440"
+                height="900"
+                loading="eager"
+              />
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>{featuredCommercial.client}</span>
+                <span class="meta-sep">/</span>
+                <span>{featuredCommercial.category}</span>
+              </div>
+              <h3 class="project-title">
+                <a href={featuredCommercial.url} target="_blank" rel="noopener noreferrer">
+                  {featuredCommercial.title}
+                </a>
+              </h3>
+              <p class="project-summary">{featuredCommercial.summary}</p>
+              {featuredCommercial.highlights && (
+                <ul class="project-highlights">
+                  {featuredCommercial.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              <a
+                class="project-link"
+                href={featuredCommercial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{featuredCommercial.domain}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        )
+      }
+
+      <div class="projects-grid">
+        {
+          otherCommercial.map((project) => (
+            <article class="project-card reveal">
+              <a
+                class="project-media-link"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} — ${t.commercial.visitLabel}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-meta">
+                <span>{project.client}</span>
+                <span class="meta-sep">/</span>
+                <span>{project.category}</span>
+              </div>
+              <h3 class="project-title">
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              </h3>
+              <p class="project-summary">{project.summary}</p>
+              {project.highlights && (
+                <ul class="project-highlights">
+                  {project.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              <div class="project-footer">
+                <a
+                  class="project-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{project.domain}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Confidential Internal Apps & AI Callout -->
+      <aside class="editorial-callout reveal" aria-labelledby="internal-work-heading">
+        <div>
+          <span class="callout-label">{t.commercial.internalLabel}</span>
+          <h3 id="internal-work-heading">{t.commercial.internalTitle}</h3>
+        </div>
+        <p>{t.commercial.internalBody}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Non-Profit & Pro-Bono Work -->
+  <section id="non-profit" class="section section-tinted section-nonprofit">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-index">{t.nonprofit.index}</span>
+          <h2 class="section-title">{t.nonprofit.title}</h2>
+        </div>
+        <p class="section-intro">{t.nonprofit.intro}</p>
+      </div>
+
+      <div class="projects-grid">
+        {
+          t.nonprofit.projects.map((project) => (
+            <article class="project-card reveal">
+              <a
+                class="project-media-link"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} — ${t.nonprofit.visitLabel}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-meta">
+                <span>{project.client}</span>
+                <span class="meta-sep">/</span>
+                <span>{project.category}</span>
+              </div>
+              <h3 class="project-title">
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              </h3>
+              <p class="project-summary">{project.summary}</p>
+              <div class="project-footer">
+                <a
+                  class="project-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{project.domain}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Pro-Bono Invitation -->
+      <aside class="editorial-callout callout-nonprofit reveal" aria-labelledby="probono-heading">
+        <div>
+          <span class="callout-label">Pro-Bono</span>
+          <h3 id="probono-heading">{t.nonprofit.proBonoTitle}</h3>
+        </div>
+        <div>
+          <p>{t.nonprofit.proBonoBody}</p>
+          <a class="callout-cta" href="#contact">
+            <span>{t.nonprofit.proBonoCta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About & Capabilities -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-index">{t.about.index}</span>
+          <h2 class="section-title">{t.about.title}</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p class="about-lead">{t.about.lead}</p>
+          {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="capabilities-box reveal">
+          <h3 class="capabilities-title">{t.about.capabilitiesTitle}</h3>
+          <ul class="capabilities-list">
+            {t.about.capabilities.map((cap) => <li>{cap}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience" class="section section-tinted">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-index">{t.experience.index}</span>
+          <h2 class="section-title">{t.experience.title}</h2>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        {
+          t.experience.items.map((item) => (
+            <div class="timeline-row reveal">
+              <div class="timeline-period">{item.period}</div>
+              <div>
+                <h3 class="timeline-role">{item.role}</h3>
+                <p class="timeline-org">
+                  {item.organization}
+                  {item.location && <span class="timeline-location"> · {item.location}</span>}
+                </p>
+                {item.description && <p class="timeline-desc">{item.description}</p>}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="education-block reveal">
+        <div class="education-label">{t.experience.educationLabel}</div>
+        <div>
+          <h3 class="timeline-role">{t.experience.education.degree}</h3>
+          <p class="timeline-org">
+            {t.experience.education.school}
+            <span class="timeline-location"> · {t.experience.education.period}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-index">{t.contact.index}</span>
+        <h2 class="contact-title">{t.contact.title}</h2>
+        <p class="contact-lead">{t.contact.lead}</p>
+
+        <div class="contact-email-row">
+          <a
+            id="contact-email-link"
+            class="contact-email-link"
+            href={`mailto:${t.contact.email}`}
+          >
+            {t.contact.email}
+          </a>
+
+          <button
+            id="copy-email-btn"
+            class="btn-copy"
+            type="button"
+            data-email={t.contact.email}
+            data-label={t.contact.copyLabel}
+            data-copied-label={t.contact.copiedLabel}
+          >
+            <span class="copy-btn-text">{t.contact.copyLabel}</span>
+          </button>
+        </div>
+
+        <div class="contact-links-row">
+          <div class="social-links">
+            <a
+              id="contact-linkedin-link"
+              href="https://www.linkedin.com/in/gastongarcia/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.contact.linkedinLabel} ↗
+            </a>
+            <a
+              id="contact-github-link"
+              href="https://github.com/gastongarcia"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.contact.githubLabel} ↗
+            </a>
+          </div>
+          <p class="availability-note">{t.contact.availabilityNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {currentYear} {t.footer.rights} · {t.footer.location}</span>
+    <a class="footer-lang" href={t.otherLangPath} hreflang={t.otherLang}>
+      {t.lang === 'en' ? 'Ver versión en Español' : 'View English version'}
+    </a>
+  </div>
+</footer>
