@@ -51,13 +51,13 @@ export interface SiteContent {
   pillars: Pillar[];
   commercial: {
     title: string;
-    intro: string;
+    intro?: string;
     visitLabel: string;
     projects: Project[];
   };
   nonprofit: {
     title: string;
-    intro: string;
+    intro?: string;
     proBonoTitle: string;
     proBonoBody: string;
     proBonoCta: string;
@@ -136,8 +136,6 @@ export const content: Record<Locale, SiteContent> = {
     ],
     commercial: {
       title: 'Commercial & Consulting Work',
-      intro:
-        'A selection of public sites and campaigns. Most of my work for Legrand never shows up here: internal web apps, AI workflows, and regional newsletters built to replace spreadsheets and email threads.',
       visitLabel: 'Visit live site',
       projects: [
         {
@@ -207,8 +205,6 @@ export const content: Record<Locale, SiteContent> = {
     },
     nonprofit: {
       title: 'Non-Profit & Educational Work',
-      intro:
-        'Alongside my commercial work, I build sites and open resources for non-profits, social initiatives, and community educators.',
       proBonoTitle: 'Working with a non-profit?',
       proBonoBody:
         'If your organization needs a website, technical advice, or help getting an idea online, I’ll usually do it for free.',
@@ -340,7 +336,7 @@ export const content: Record<Locale, SiteContent> = {
     },
     contact: {
       title: 'Get in touch.',
-      lead: 'If you run an AI developer program, need a digital consultant for your team, or lead a non-profit that could use free web help, send me a note.',
+      lead: 'Available for consulting, web and AI projects, and pro-bono work with non-profits.',
       email: 'gaston@gaston-garcia.com',
       copyLabel: 'Copy email',
       copiedLabel: 'Copied',
@@ -392,8 +388,6 @@ export const content: Record<Locale, SiteContent> = {
     ],
     commercial: {
       title: 'Trabajo Comercial y Consultoría',
-      intro:
-        'Una selección de sitios públicos y campañas. La mayor parte de mi trabajo para Legrand nunca se ve aquí: aplicaciones internas, flujos con IA y boletines regionales pensados para dejar atrás el Excel y las cadenas de correo.',
       visitLabel: 'Visitar sitio',
       projects: [
         {
@@ -463,8 +457,6 @@ export const content: Record<Locale, SiteContent> = {
     },
     nonprofit: {
       title: 'Trabajo Sin Fines de Lucro y Educativo',
-      intro:
-        'Además de mi trabajo comercial, dedico tiempo a organizaciones sin fines de lucro, iniciativas sociales y recursos educativos abiertos.',
       proBonoTitle: '¿Trabajas en una organización sin fines de lucro?',
       proBonoBody:
         'Si tu organización necesita un sitio web, consejo técnico o ayuda para poner una idea en línea, por lo general lo hago sin costo.',
@@ -596,7 +588,7 @@ export const content: Record<Locale, SiteContent> = {
     },
     contact: {
       title: 'Hablemos.',
-      lead: 'Si diriges un programa para desarrolladores de IA, buscas un consultor digital para tu equipo o lideras una organización sin fines de lucro que necesita ayuda web gratuita, escríbeme.',
+      lead: 'Disponible para consultoría, proyectos web y de IA, y apoyo gratuito a organizaciones sin fines de lucro.',
       email: 'gaston@gaston-garcia.com',
       copyLabel: 'Copiar correo',
       copiedLabel: 'Copiado',

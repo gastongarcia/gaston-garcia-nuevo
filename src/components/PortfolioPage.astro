@@ -79,7 +79,7 @@ const currentYear = new Date().getFullYear();
     <div class="container">
       <div class="section-header reveal">
         <h2 class="section-title">{t.commercial.title}</h2>
-        <p class="section-intro">{t.commercial.intro}</p>
+        {t.commercial.intro && <p class="section-intro">{t.commercial.intro}</p>}
       </div>
 
       {
@@ -190,7 +190,7 @@ const currentYear = new Date().getFullYear();
     <div class="container">
       <div class="section-header reveal">
         <h2 class="section-title">{t.nonprofit.title}</h2>
-        <p class="section-intro">{t.nonprofit.intro}</p>
+        {t.nonprofit.intro && <p class="section-intro">{t.nonprofit.intro}</p>}
       </div>
 
       <div class="projects-grid">
