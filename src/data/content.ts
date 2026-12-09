@@ -118,20 +118,20 @@ export const content: Record<Locale, SiteContent> = {
     },
     hero: {
       headline: 'Web platforms and AI tools built for everyday work.',
-      lead: 'I’ve been building for the web since 2001. Since 2020, I’ve been the regional digital consultant for Legrand in Central America, the Caribbean, and Ecuador, replacing slow spreadsheet and email routines with internal web apps, regional sites, and useful AI tools.',
+      lead: 'Web developer and digital consultant based in Costa Rica, building for the web since 2001. Since 2020, I support Legrand’s regional marketing team across Central America, the Caribbean, and Ecuador with web platforms, internal apps, and practical AI workflows.',
     },
     pillars: [
       {
         title: 'Websites & Internal Apps',
-        body: 'I design, build, and maintain regional corporate sites, campaign microsites, and internal apps that replace spreadsheets.',
+        body: 'Regional corporate sites, campaign microsites, and custom internal web apps built to replace slow spreadsheet and email routines.',
       },
       {
         title: 'Applied AI for Marketing & Ops',
-        body: 'I help marketing and operations teams use AI in their daily work. If a tool doesn’t save them time, it doesn’t stay.',
+        body: 'Practical AI tools and workflows integrated into day-to-day marketing and operations so teams spend less time on repetitive manual work.',
       },
       {
         title: 'Business, UX & Engineering',
-        body: 'I take requirements straight from the people running the business, then build the software myself or bring in specialist developers when needed.',
+        body: 'Working directly with business and marketing leaders — building the software myself or coordinating specialist developers when a project calls for it.',
       },
     ],
     commercial: {
@@ -263,12 +263,11 @@ export const content: Record<Locale, SiteContent> = {
     },
     about: {
       title: 'About',
-      lead: 'I studied fine arts at the Universidad de Costa Rica and have been building for the web since 2001.',
+      lead: 'I studied fine arts at the Universidad de Costa Rica, which still shapes how I think about structure, clarity, and interfaces.',
       portraitAlt: 'Portrait of Gastón García',
       paragraphs: [
-        'Along the way I added UX and interface design, front-end development, SEO, email marketing, servers, and automation.',
-        'I work directly with marketing managers and business owners. They tell me what’s slowing them down, and I turn that into working tools. Some projects I build myself; for larger ones I bring in specialists and coordinate the work.',
-        'AI lets me analyze, prototype, and ship faster than I used to, but the job hasn’t changed: figure out what the business needs and build something that works.',
+        'I work directly with marketing managers and business owners to turn day-to-day operational bottlenecks into clear, reliable digital tools.',
+        'AI lets me analyze, prototype, and ship faster than I used to, but the job hasn’t changed: understand what the business needs and build something that works.',
         'I also teach and speak on web technology, responsible AI use, and what creative thinking brings to digital products.',
       ],
       capabilitiesTitle: 'Areas of work',
@@ -296,18 +295,6 @@ export const content: Record<Locale, SiteContent> = {
             'Digital technology consultant for Legrand’s regional marketing team. I look after the regional corporate site, SEO, internal AI tools, custom web apps, campaign microsites, email marketing, and external developer coordination.',
         },
         {
-          period: '2010',
-          role: 'Co-founder, Tech Director',
-          organization: 'NOISE Central America',
-          description:
-            'Co-founded the digital marketing agency NOISE Central America and served as Tech Director, making sure marketing strategy and creative work held up online.',
-        },
-        {
-          period: '2011 — Present',
-          role: 'Front-End Developer & Solutions Architect',
-          organization: 'BigWebNoise',
-        },
-        {
           period: '2018 — Present',
           role: 'Digital Consultant, Web Developer & Speaker',
           organization: 'Gastón García',
@@ -316,7 +303,14 @@ export const content: Record<Locale, SiteContent> = {
             'Independent consulting, web development, and talks on web technology and digital product design.',
         },
         {
-          period: '2006 — 2010',
+          period: '2009 — 2018',
+          role: 'Co-founder, Tech Director',
+          organization: 'NOISE Central America',
+          description:
+            'Co-founded the digital marketing agency NOISE Central America and served as Tech Director, making sure marketing strategy and creative work held up online.',
+        },
+        {
+          period: '2006 — 2009',
           role: 'Partner',
           organization: 'Arte y Lógica',
         },
@@ -370,20 +364,20 @@ export const content: Record<Locale, SiteContent> = {
     },
     hero: {
       headline: 'Plataformas web y herramientas de IA para el trabajo diario.',
-      lead: 'Llevo desde 2001 construyendo para la web. Desde 2020 soy el consultor digital de Legrand para Centroamérica, el Caribe y Ecuador, donde reemplazo procesos lentos de Excel y correo por aplicaciones web internas, sitios regionales y herramientas útiles de IA.',
+      lead: 'Desarrollador web y consultor digital en Costa Rica, construyendo para la web desde 2001. Desde 2020 apoyo al equipo regional de mercadeo de Legrand en Centroamérica, el Caribe y Ecuador con plataformas web, aplicaciones internas y flujos prácticos con IA.',
     },
     pillars: [
       {
         title: 'Sitios Web y Apps Internas',
-        body: 'Diseño, construyo y mantengo plataformas corporativas regionales, micrositios de campaña y aplicaciones internas que reemplazan hojas de cálculo.',
+        body: 'Sitios corporativos regionales, micrositios de campaña y aplicaciones web internas para dejar atrás rutinas lentas de Excel y correo.',
       },
       {
         title: 'IA Aplicada a Mercadeo y Operación',
-        body: 'Ayudo a equipos de mercadeo y operación a usar IA en su trabajo diario. Si una herramienta no ahorra tiempo, no se queda.',
+        body: 'Herramientas y flujos prácticos con IA integrados en el trabajo diario de mercadeo y operación para reducir tareas manuales repetitivas.',
       },
       {
         title: 'Negocio, UX y Desarrollo',
-        body: 'Tomo los requerimientos directo de quienes dirigen el negocio, y luego programo la solución o coordino especialistas cuando hace falta.',
+        body: 'Trabajo directo con líderes de negocio y mercadeo: programo la solución personalmente o coordino desarrolladores especialistas cuando el proyecto lo requiere.',
       },
     ],
     commercial: {
@@ -515,11 +509,10 @@ export const content: Record<Locale, SiteContent> = {
     },
     about: {
       title: 'Perfil',
-      lead: 'Estudié Artes Plásticas en la Universidad de Costa Rica y construyo para la web desde 2001.',
+      lead: 'Estudié Artes Plásticas en la Universidad de Costa Rica, una formación que todavía marca cómo pienso la estructura, la claridad y las interfaces.',
       portraitAlt: 'Retrato de Gastón García',
       paragraphs: [
-        'En el camino sumé UX y diseño de interfaces, desarrollo front-end, SEO, email marketing, servidores y automatización.',
-        'Trabajo directo con gerencias de mercadeo y dueños de negocio. Me cuentan qué los está frenando y lo convierto en herramientas que funcionan. Algunos proyectos los programo yo mismo; para los más grandes sumo especialistas y coordino el trabajo.',
+        'Trabajo directo con gerencias de mercadeo y dueños de negocio para convertir cuellos de botella diarios en herramientas digitales claras y confiables.',
         'La IA me permite analizar, prototipar y publicar más rápido que antes, pero el trabajo sigue siendo el mismo: entender qué necesita el negocio y hacerlo funcionar.',
         'También doy clases y charlas sobre tecnología web, uso responsable de la IA y lo que el pensamiento creativo aporta a los productos digitales.',
       ],
@@ -548,18 +541,6 @@ export const content: Record<Locale, SiteContent> = {
             'Consultor de tecnología digital para el equipo regional de mercadeo de Legrand. A cargo del sitio corporativo regional, SEO, herramientas internas con IA, aplicaciones a la medida, micrositios de campaña, email marketing y coordinación de desarrolladores externos.',
         },
         {
-          period: '2010',
-          role: 'Cofundador, Director de Tecnología',
-          organization: 'NOISE Central America',
-          description:
-            'Cofundé la agencia de mercadeo digital NOISE Central America y fui su Director de Tecnología, asegurando que la estrategia de mercadeo y la creatividad funcionaran bien en la web.',
-        },
-        {
-          period: '2011 — Presente',
-          role: 'Desarrollador Front-End y Arquitecto de Soluciones',
-          organization: 'BigWebNoise',
-        },
-        {
           period: '2018 — Presente',
           role: 'Consultor Digital, Desarrollador Web y Conferencista',
           organization: 'Gastón García',
@@ -568,7 +549,14 @@ export const content: Record<Locale, SiteContent> = {
             'Consultoría independiente, desarrollo web y charlas sobre tecnología web y diseño de productos digitales.',
         },
         {
-          period: '2006 — 2010',
+          period: '2009 — 2018',
+          role: 'Cofundador, Director de Tecnología',
+          organization: 'NOISE Central America',
+          description:
+            'Cofundé la agencia de mercadeo digital NOISE Central America y fui su Director de Tecnología, asegurando que la estrategia de mercadeo y la creatividad funcionaran bien en la web.',
+        },
+        {
+          period: '2006 — 2009',
           role: 'Socio',
           organization: 'Arte y Lógica',
         },
