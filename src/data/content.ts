@@ -212,18 +212,6 @@ export const content: Record<Locale, SiteContent> = {
       visitLabel: 'Visit live site',
       projects: [
         {
-          id: 'ia-biblia',
-          title: 'Fe + Datos: Explorando la Biblia con IA',
-          url: 'https://ia-biblia.vercel.app/',
-          domain: 'ia-biblia.vercel.app',
-          image: '/images/projects/ia-biblia.jpg',
-          imageAlt: 'Screenshot of the Fe + Datos interactive AI and Bible study web guide',
-          category: 'AI Literacy · Open Resource',
-          client: 'Viña Costa Rica',
-          summary:
-            'A free 14-chapter interactive guide for Viña Costa Rica on using AI with good judgment to read and study the Bible.',
-        },
-        {
           id: 'amate',
           title: 'AMATE® for Women',
           url: 'https://amate-framework.com/',
@@ -234,6 +222,18 @@ export const content: Record<Locale, SiteContent> = {
           client: 'AMATE® · Vanessa Valenzuela',
           summary:
             'Website for AMATE®, a 7-week program for women combining biblical grounding, neuroscience, and trauma-aware practices.',
+        },
+        {
+          id: 'suena-en-colores',
+          title: 'Sueña en Colores',
+          url: 'https://asccr.org/',
+          domain: 'asccr.org',
+          image: '/images/projects/suena-en-colores.jpg',
+          imageAlt: 'Screenshot of the Sueña en Colores NGO website',
+          category: 'Bilingual NGO Website',
+          client: 'Asociación Sueña en Colores',
+          summary:
+            'Bilingual site for a Costa Rican non-profit offering psychosocial support, mindfulness, and art therapy to children and adults in vulnerable communities.',
         },
         {
           id: 'vane-valenzuela',
@@ -248,16 +248,16 @@ export const content: Record<Locale, SiteContent> = {
             'Personal site and speaking portfolio for Vanessa Valenzuela, educator and founder of Transforma International Foundation.',
         },
         {
-          id: 'suena-en-colores',
-          title: 'Sueña en Colores',
-          url: 'https://asccr.org/',
-          domain: 'asccr.org',
-          image: '/images/projects/suena-en-colores.jpg',
-          imageAlt: 'Screenshot of the Sueña en Colores NGO website',
-          category: 'Bilingual NGO Website',
-          client: 'Asociación Sueña en Colores',
+          id: 'ia-biblia',
+          title: 'Fe + Datos: Explorando la Biblia con IA',
+          url: 'https://ia-biblia.vercel.app/',
+          domain: 'ia-biblia.vercel.app',
+          image: '/images/projects/ia-biblia.jpg',
+          imageAlt: 'Screenshot of the Fe + Datos interactive AI and Bible study web guide',
+          category: 'AI Literacy · Open Resource',
+          client: 'Viña Costa Rica',
           summary:
-            'Bilingual site for a Costa Rican non-profit offering psychosocial support, mindfulness, and art therapy to children and adults in vulnerable communities.',
+            'A free 14-chapter interactive guide for Viña Costa Rica on using AI with good judgment to read and study the Bible.',
         },
       ],
     },
@@ -458,18 +458,6 @@ export const content: Record<Locale, SiteContent> = {
       visitLabel: 'Visitar sitio',
       projects: [
         {
-          id: 'ia-biblia',
-          title: 'Fe + Datos: Explorando la Biblia con IA',
-          url: 'https://ia-biblia.vercel.app/',
-          domain: 'ia-biblia.vercel.app',
-          image: '/images/projects/ia-biblia.jpg',
-          imageAlt: 'Captura de la guía interactiva Fe + Datos sobre IA y estudio bíblico',
-          category: 'Alfabetización en IA · Recurso Abierto',
-          client: 'Viña Costa Rica',
-          summary:
-            'Guía web interactiva y gratuita de 14 capítulos para Viña Costa Rica sobre cómo usar la IA con buen criterio al leer y estudiar la Biblia.',
-        },
-        {
           id: 'amate',
           title: 'AMATE® for Women',
           url: 'https://amate-framework.com/',
@@ -480,6 +468,18 @@ export const content: Record<Locale, SiteContent> = {
           client: 'AMATE® · Vanessa Valenzuela',
           summary:
             'Sitio web para AMATE®, un programa de 7 semanas para mujeres que combina bases bíblicas, neurociencia y acompañamiento informado en trauma.',
+        },
+        {
+          id: 'suena-en-colores',
+          title: 'Sueña en Colores',
+          url: 'https://asccr.org/',
+          domain: 'asccr.org',
+          image: '/images/projects/suena-en-colores.jpg',
+          imageAlt: 'Captura del sitio web de la ONG Sueña en Colores',
+          category: 'Sitio Web Bilingüe para ONG',
+          client: 'Asociación Sueña en Colores',
+          summary:
+            'Sitio bilingüe para una ONG costarricense que ofrece apoyo psicosocial, mindfulness y arteterapia a niños y adultos en comunidades vulnerables.',
         },
         {
           id: 'vane-valenzuela',
@@ -494,16 +494,16 @@ export const content: Record<Locale, SiteContent> = {
             'Sitio personal y portafolio de conferencias de Vanessa Valenzuela, educadora y fundadora de Transforma International Foundation.',
         },
         {
-          id: 'suena-en-colores',
-          title: 'Sueña en Colores',
-          url: 'https://asccr.org/',
-          domain: 'asccr.org',
-          image: '/images/projects/suena-en-colores.jpg',
-          imageAlt: 'Captura del sitio web de la ONG Sueña en Colores',
-          category: 'Sitio Web Bilingüe para ONG',
-          client: 'Asociación Sueña en Colores',
+          id: 'ia-biblia',
+          title: 'Fe + Datos: Explorando la Biblia con IA',
+          url: 'https://ia-biblia.vercel.app/',
+          domain: 'ia-biblia.vercel.app',
+          image: '/images/projects/ia-biblia.jpg',
+          imageAlt: 'Captura de la guía interactiva Fe + Datos sobre IA y estudio bíblico',
+          category: 'Alfabetización en IA · Recurso Abierto',
+          client: 'Viña Costa Rica',
           summary:
-            'Sitio bilingüe para una ONG costarricense que ofrece apoyo psicosocial, mindfulness y arteterapia a niños y adultos en comunidades vulnerables.',
+            'Guía web interactiva y gratuita de 14 capítulos para Viña Costa Rica sobre cómo usar la IA con buen criterio al leer y estudiar la Biblia.',
         },
       ],
     },
